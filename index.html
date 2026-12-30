@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarai Herrera | Escritora Oficial</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: #050507;
+            color: #f2f2f4;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+
+        #progreso-lectura {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, #b89225, #f8e5a3, #d4af37);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.8);
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+        }
+        .film-grain {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 90;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        #particulas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .nebulosa {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+            animation: moverNebulosa 18s ease-in-out infinite alternate;
+        }
+        .neb-1 {
+            width: 480px; height: 480px;
+            background: rgba(212, 175, 55, 0.12);
+            top: -100px; left: -100px;
+        }
+        .neb-2 {
+            width: 520px; height: 520px;
+            background: rgba(58, 36, 92, 0.18);
+            bottom: -120px; right: -100px;
+            animation-delay: -9s;
+        }
+        @keyframes moverNebulosa {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, 40px) scale(1.15); }
+        }
+        #luz-cursor {
+            position: fixed;
+            width: 420px; height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.09) 0%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+        }
+        header {
+            background: rgba(10, 10, 14, 0.72);
+            backdrop-filter: blur(16px);
+            padding: 0.75rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 90%;
+            max-width: 1150px;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 1.2rem;
+            border-radius: 50px;
+            z-index: 100;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+        .logo-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        .logo-img {
+            height: 44px;
+            width: auto;
+            filter: invert(1) sepia(1) saturate(4) hue-rotate(5deg) brightness(1.05);
+            mix-blend-mode: screen;
+            transition: transform 0.3s ease;
+        }
+        .logo-link:hover .logo-img { transform: scale(1.08); }
+        .logo-texto {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            background: linear-gradient(90deg, #d4af37, #f8e5a3, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+        }
+        nav ul { list-style: none; display: flex; gap: 1.6rem; }
+        nav a {
+            color: #b4b4be;
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #d4af37; text-shadow: 0 0 12px rgba(212, 175, 55, 0.6); }
+        .hero {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 9.5rem 10% 5rem;
+            overflow: hidden;
+        }
+        .watermark-logo {
+            position: absolute;
+            right: 4%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 460px;
+            max-width: 80vw;
+            opacity: 0.05;
+            filter: invert(1) sepia(1) saturate(3) hue-rotate(5deg);
+            mix-blend-mode: screen;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero-grid {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4.5rem;
+            max-width: 1100px;
+            flex-wrap: wrap;
+        }
+        .autor-foto-wrap {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: flotar 5s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        .anillo-orbital {
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1px dashed rgba(212, 175, 55, 0.55);
+            animation: girarAnillo 24s linear infinite;
+            pointer-events: none;
+        }
+        .anillo-orbital::before {
+            content: '';
+            position: absolute;
+            top: -4px; left: 50%;
+            width: 8px; height: 8px;
+            background-color: #f3dc94;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #d4af37;
+        }
+        @keyframes girarAnillo {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .autor-foto-borde {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            padding: 5px;
+            background: conic-gradient(from 0deg, #d4af37, #2b2108, #f3dc94, #2b2108, #d4af37);
+            box-shadow: 0 0 50px rgba(212, 175, 55, 0.28);
+        }
+        .autor-foto-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #1c1a24 0%, #0d0d12 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        .autor-foto {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 24%;
+            transform: scale(1.15);
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+        .foto-placeholder {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+        }
+        .foto-placeholder img {
+            width: 120px;
+            height: auto;
+            filter: invert(1) sepia(1) saturate(4) hue-rotate(5deg) brightness(1.05);
+            mix-blend-mode: screen;
+        }
+        @keyframes flotar {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .hero-text { max-width: 580px; text-align: left; }
+        .hero-header-row {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 0.4rem;
+        }
+        .sello-editorial {
+            width: 78px;
+            height: 78px;
+            flex-shrink: 0;
+            animation: girarAnillo 32s linear infinite;
+            opacity: 0.85;
+        }
+        .tag {
+            font-size: 0.72rem;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            color: #d4af37;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+        .hero h1 { font-size: 4.1rem; line-height: 1.05; color: #f2f2f4; }
+        .sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-style: italic;
+            color: #e5c97b;
+            margin-bottom: 1.2rem;
+        }
+        .bio { color: #a8a8b3; font-size: 0.98rem; margin-bottom: 2.2rem; }
+        .btn {
+            display: inline-block;
+            padding: 0.95rem 2.4rem;
+            border: 1px solid #d4af37;
+            background: rgba(212, 175, 55, 0.08);
+            color: #f3dc94;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border-radius: 30px;
+            transition: all 0.4s ease;
+        }
+        .btn:hover {
+            background-color: #d4af37;
+            color: #050507;
+            font-weight: 500;
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+        }
+        .sec { position: relative; z-index: 2; padding: 6rem 10%; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .sec-title { text-align: center; margin-bottom: 3.5rem; }
+        .sec-title h2 { font-size: 2.8rem; margin-bottom: 0.5rem; color: #f2f2f4; }
+        .line { width: 70px; height: 1px; background: linear-gradient(90deg, transparent, #d4af37, transparent); margin: 0 auto; }
+        .estaciones-wrap { max-width: 850px; margin: 0 auto; text-align: center; }
+        .estaciones-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
+        }
+        .est-btn {
+            background: rgba(18, 18, 25, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            color: #b4b4be;
+            padding: 0.65rem 1.4rem;
+            border-radius: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .est-btn:hover, .est-btn.activa {
+            background: linear-gradient(135deg, #d4af37, #b89225);
+            color: #050507;
+            border-color: #f3dc94;
+            font-weight: 500;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+        }
+        .estacion-visor {
+            background: rgba(16, 16, 22, 0.78);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 3rem 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+            transition: all 0.4s ease;
+        }
+        .estacion-visor blockquote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-style: italic;
+            color: #f2f2f4;
+            line-height: 1.5;
+            margin-bottom: 1.2rem;
+        }
+        .estacion-visor span {
+            font-size: 0.75rem;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #d4af37;
+        }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem; max-width: 1050px; margin: 0 auto; align-items: start; }
+        .card {
+            background: rgba(16, 16, 22, 0.78);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 16px;
+            padding: 2.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.55);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.8), 0 0 28px rgba(212, 175, 55, 0.16);
+        }
+        .cover-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.8rem;
+            perspective: 1000px;
+        }
+        .cover-wrap {
+            display: inline-block;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 6px;
+            box-shadow: 0 18px 38px rgba(0, 0, 0, 0.85);
+            overflow: hidden;
+            line-height: 0;
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+        }
+        .card:hover .cover-wrap {
+            transform: rotateY(-6deg) rotateX(3deg) scale(1.03);
+            box-shadow: 12px 22px 45px rgba(0, 0, 0, 0.9), 0 0 22px rgba(212, 175, 55, 0.25);
+        }
+        .cover-img {
+            width: auto;
+            max-width: 100%;
+            max-height: 410px;
+            display: block;
+        }
+        .card h3 { font-size: 1.6rem; margin-bottom: 0.3rem; color: #f2f2f4; }
+        .genre {
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+        .desc { font-size: 0.9rem; color: #a8a8b3; margin-bottom: 1.8rem; }
+        .desc p { margin-bottom: 0.9rem; }
+        .leer-mas-btn {
+            color: #4da6ff;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 0.2rem;
+            font-size: 0.88rem;
+            transition: color 0.2s;
+        }
+        .leer-mas-btn:hover { color: #80c1ff; text-decoration: underline; }
+        .btn-amz {
+            display: block;
+            text-align: center;
+            padding: 0.85rem;
+            background-color: rgba(212, 175, 55, 0.12);
+            border: 1px solid #d4af37;
+            border-radius: 30px;
+            color: #e5c97b;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .btn-amz:hover { background-color: #d4af37; color: #050507; font-weight: 500; }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        .video-box {
+            background: rgba(16, 16, 22, 0.78);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 16px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .video-box:hover { border-color: #d4af37; transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.6); }
+        .video-frame {
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            max-height: 400px;
+            background: linear-gradient(160deg, #1b1826, #0a0a0d);
+            border: 1px dashed rgba(212, 175, 55, 0.35);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+        .video-frame video { width: 100%; height: 100%; object-fit: cover; }
+        .video-frame i { font-size: 2.2rem; color: #d4af37; margin-bottom: 0.8rem; }
+        .video-box h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: #e5c97b; margin-bottom: 0.3rem; }
+        .video-box p { font-size: 0.82rem; color: #9e9ea7; }
+        .news-item {
+            background: rgba(16, 16, 22, 0.78);
+            backdrop-filter: blur(14px);
+            padding: 2rem;
+            border-radius: 14px;
+            border-left: 3px solid #d4af37;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            border-right: 1px solid rgba(255,255,255,0.06);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .news-item h3 { font-size: 1.5rem; margin-bottom: 0.6rem; color: #f2f2f4; }
+        .news-item p { font-size: 0.9rem; color: #a8a8b3; }
+        .newsletter {
+            max-width: 600px;
+            margin: 4rem auto 0;
+            text-align: center;
+            padding: 2.5rem 2rem;
+            background: rgba(16, 16, 22, 0.85);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+        .newsletter h3 { font-size: 1.9rem; margin-bottom: 0.4rem; color: #f2f2f4; }
+        .newsletter p { color: #a8a8b3; font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .newsletter form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+        .newsletter input {
+            background-color: rgba(5, 5, 7, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 30px;
+            color: #f2f2f4;
+            padding: 0.8rem 1.3rem;
+            width: 60%;
+            min-width: 210px;
+            font-family: inherit;
+            outline: none;
+        }
+        .newsletter input:focus { border-color: #d4af37; }
+        .newsletter button {
+            padding: 0.8rem 1.8rem;
+            background-color: #d4af37;
+            color: #050507;
+            border: none;
+            border-radius: 30px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .newsletter button:hover { background-color: #e5c97b; }
+        .newsletter button:disabled { opacity: 0.6; cursor: not-allowed; }
+        [data-fs-error], [data-fs-success] { display: none; margin-top: 1rem; font-size: 0.85rem; }
+        [data-fs-error][data-fs-active] { display: block; color: #ff6b6b; }
+        [data-fs-success][data-fs-active] { display: block; color: #e5c97b; }
+        footer { position: relative; z-index: 2; padding: 4.5rem 10% 2.5rem; text-align: center; }
+        footer h2 { font-size: 2.2rem; margin-bottom: 0.6rem; color: #f2f2f4; }
+        footer > p { color: #a8a8b3; font-size: 0.9rem; max-width: 480px; margin: 0 auto 2rem; }
+        .socials { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+        .soc-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.6rem;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            background: rgba(16, 16, 22, 0.7);
+            color: #f2f2f4;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+        .soc-btn:hover { border-color: #d4af37; background-color: rgba(212, 175, 55, 0.15); color: #d4af37; transform: translateY(-2px); }
+        .copy {
+            font-size: 0.75rem;
+            color: #666;
+            letter-spacing: 1px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 1.8rem;
+        }
+        @media (max-width: 768px) {
+            header { width: 94%; flex-direction: column; gap: 0.6rem; padding: 0.8rem 4%; border-radius: 20px; }
+            nav ul { gap: 0.9rem; flex-wrap: wrap; justify-content: center; }
+            .hero-text { text-align: center; }
+            .hero-header-row { justify-content: center; }
+            .hero h1 { font-size: 3rem; }
+            .autor-foto-wrap { width: 220px; height: 220px; }
+            .sec { padding: 4.5rem 6%; }
+        }
+    </style>
+</head>
+<body>
+    <div id="progreso-lectura"></div>
+    <div class="film-grain"></div>
+    <div class="nebulosa neb-1"></div>
+    <div class="nebulosa neb-2"></div>
+    <canvas id="particulas"></canvas>
+    <div id="luz-cursor"></div>
+
+    <header>
+        <a href="#inicio" class="logo-link">
+            <img src="Logo.jpg" alt="Logo SH - Sarai Herrera" class="logo-img">
+            <span class="logo-texto">Sarai Herrera</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#libros">Obras</a></li>
+                <li><a href="#estaciones">Estaciones</a></li>
+                <li><a href="#escenas">Escenas</a></li>
+                <li><a href="#novedades">Novedades</a></li>
+                <li><a href="#redes">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <img src="Logo.jpg" alt="" class="watermark-logo">
+        <div class="hero-grid">
+            <div class="autor-foto-wrap">
+                <div class="anillo-orbital"></div>
+                <div class="autor-foto-borde">
+                    <div class="autor-foto-inner">
+                        <div class="foto-placeholder">
+                            <img src="Logo.jpg" alt="SH">
+                        </div>
+                        <video src="video-sarai.mp4" poster="foto-sarai.jpeg" class="autor-foto" autoplay muted loop playsinline></video>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-text">
+                <span class="tag">Sitio Oficial de Autora</span>
+                <div class="hero-header-row">
+                    <h1>Sarai Herrera</h1>
+                    <svg class="sello-editorial" viewBox="0 0 100 100">
+                        <defs>
+                            <path id="circuloSello" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/>
+                        </defs>
+                        <text fill="#d4af37" font-size="8.2" letter-spacing="2.8" font-family="Montserrat, sans-serif">
+                            <textPath href="#circuloSello">• EDICIÓN OFICIAL • UNIVERSO LITERARIO </textPath>
+                        </text>
+                        <circle cx="50" cy="50" r="24" fill="none" stroke="rgba(212,175,55,0.35)" stroke-width="0.8"/>
+                        <text x="50" y="54" text-anchor="middle" fill="#f3dc94" font-family="Cormorant Garamond, serif" font-size="14" font-style="italic">SH</text>
+                    </svg>
+                </div>
+                <p class="sub">Poesía, introspección emocional y thrillers psicológicos</p>
+                <p class="bio">Escribo sobre las heridas que sanan, los secretos que nos transforman y las emociones que se sienten a flor de piel. Explora mi universo literario, adquiere mis libros y entérate antes que nadie de mis próximos lanzamientos.</p>
+                <a href="#libros" class="btn">Descubrir mis libros</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="libros" class="sec">
+        <div class="sec-title reveal">
+            <h2>Obras Publicadas</h2>
+            <div class="line"></div>
+        </div>
+        <div class="grid" style="max-width: 560px;">
+            <div class="card reveal">
+                <div>
+                    <div class="cover-container">
+                        <div class="cover-wrap">
+                            <img src="Portada de Sentimientos Reprimidos.jpeg" alt="Portada Sentimientos Reprimidos - Sarai Herrera" class="cover-img">
+                        </div>
+                    </div>
+                    <p class="genre">Poesía Narrativa & Autoayuda</p>
+                    <h3>Sentimientos Reprimidos: Donde el silencio termina</h3>
+                    <div class="desc">
+                        <p>Todos caminamos con máscaras sonrientes, fingiendo que todo está bien mientras guardamos en silencio las heridas que nos consumen por dentro. Durante años, Sarai Herrera aprendió a sobrevivir detrás de una sonrisa impecable mientras intentaba sostener los pedazos de una historia marcada por la pérdida temprana de su padre, la frialdad materna, las traiciones cotidianas y el miedo a amar sin sabotearse.</p>
+                        <div id="texto-extra" style="display: none;">
+                            <p>Dividido en seis estaciones emocionales —Dolor, Amor, Miedo, Arrepentimiento, Fracaso y Felicidad—, Sentimientos Reprimidos: Donde el silencio termina no ofrece fórmulas mágicas ni consejos desde un pedestal. Es una conversación íntima, cruda y luminosa escrita a corazón abierto: desde las madrugadas frente a una pantalla intentando ponerle nombre a lo que duele, hasta el instante en que el reflejo en el espejo deja de ser un enemigo para convertirse en hogar.</p>
+                            <p>A través de poemas, cartas que nunca se enviaron, anécdotas reales con humor ácido y breves pausas de introspección para el lector, esta obra acompaña a quienes alguna vez sintieron que no eran suficientes y demuestra que las grietas no son una sentencia, sino el lugar por donde entra la luz para volver a empezar.</p>
+                            <p>Este libro nació de las heridas de su autora con un solo propósito: llegar a las tuyas y recordarte que nunca es tarde para soltar el peso del ayer y empezar a vivir.</p>
+                        </div>
+                        <a href="javascript:void(0)" id="btn-leer-mas" class="leer-mas-btn" onclick="alternarSinopsis()">Leer más</a>
+                    </div>
+                </div>
+                <a href="https://amazon.com" target="_blank" rel="noopener noreferrer" class="btn-amz"><i class="fab fa-amazon"></i> Comprar en Amazon</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="estaciones" class="sec">
+        <div class="sec-title reveal">
+            <h2>Las Seis Estaciones del Alma</h2>
+            <div class="line"></div>
+        </div>
+        <div class="estaciones-wrap reveal">
+            <div class="estaciones-tabs">
+                <button class="est-btn activa" onclick="cambiarEstacion(0, this)">Dolor</button>
+                <button class="est-btn" onclick="cambiarEstacion(1, this)">Amor</button>
+                <button class="est-btn" onclick="cambiarEstacion(2, this)">Miedo</button>
+                <button class="est-btn" onclick="cambiarEstacion(3, this)">Arrepentimiento</button>
+                <button class="est-btn" onclick="cambiarEstacion(4, this)">Fracaso</button>
+                <button class="est-btn" onclick="cambiarEstacion(5, this)">Felicidad</button>
+            </div>
+            <div class="estacion-visor" id="visor-estacion">
+                <blockquote id="cita-estacion">«Las grietas no son una sentencia, sino el lugar por donde entra la luz para volver a empezar.»</blockquote>
+                <span id="sub-estacion">Estación I: Dolor — Sentimientos Reprimidos</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="escenas" class="sec">
+        <div class="sec-title reveal">
+            <h2>Escenas y Booktrailers</h2>
+            <div class="line"></div>
+        </div>
+        <div class="media-grid">
+            <div class="video-box reveal">
+                <div class="video-frame">
+                    <i class="fas fa-film"></i>
+                    <p>Espacio listo para tu booktrailer o video de TikTok (sube tu video como <strong>video1.mp4</strong>)</p>
+                </div>
+                <h4>Sentimientos Reprimidos</h4>
+                <p>Fragmentos y lecturas en voz alta</p>
+            </div>
+            <div class="video-box reveal">
+                <div class="video-frame">
+                    <i class="fas fa-video"></i>
+                    <p>Espacio listo para adelantos visuales de tus novelas (<strong>video2.mp4</strong>)</p>
+                </div>
+                <h4>Universo de Novelas</h4>
+                <p>Escenas y detrás de cámaras</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="novedades" class="sec">
+        <div class="sec-title reveal">
+            <h2>Eventos y Lanzamientos</h2>
+            <div class="line"></div>
+        </div>
+        <div class="grid">
+            <div class="news-item reveal">
+                <span class="tag">Próximo Lanzamiento</span>
+                <h3>Mi vida comienza y termina en ti</h3>
+                <p>Una historia intensa marcada por la lealtad, los secretos familiares y decisiones al límite donde cada capítulo cambia el destino de sus protagonistas.</p>
+            </div>
+            <div class="news-item reveal">
+                <span class="tag">En Escritura</span>
+                <h3>Los de la promo</h3>
+                <p>Un thriller psicológico cargado de misterio y suspenso. Muy pronto descubrirás los secretos que persiguen a Cameron y a su antigua generación.</p>
+            </div>
+            <div class="news-item reveal">
+                <span class="tag">Agenda & Encuentros</span>
+                <h3>Firmas y Transmisiones</h3>
+                <p>Próximamente anunciaré fechas de encuentros virtuales, lecturas en vivo y firmas de libros. Únete a mi lista para recibir las invitaciones.</p>
+            </div>
+        </div>
+
+        <div class="newsletter reveal">
+            <h3>Lista Exclusiva de Lectores</h3>
+            <p>Recibe avisos directos sobre fechas de lanzamiento, capítulos adelanto y eventos oficiales.</p>
+            <form id="sub-form">
+                <input type="email" id="email" name="email" placeholder="Tu correo electrónico..." data-fs-field required>
+                <button type="submit" data-fs-submit-btn>Unirme</button>
+            </form>
+            <div data-fs-error="email"></div>
+            <div data-fs-error></div>
+            <p id="msg" data-fs-success>Gracias por unirte. Pronto recibirás noticias exclusivas de Sarai Herrera.</p>
+        </div>
+    </section>
+
+    <footer id="redes">
+ <h2>Conecta Conmigo</h2>
+        <p>Sígueme en mis plataformas oficiales para leer fragmentos inéditos y acompañar el proceso detrás de cada historia.</p>
+        <div class="socials">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="soc-btn"><i class="fab fa-instagram"></i> Instagram</a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="soc-btn"><i class="fab fa-tiktok"></i> TikTok</a>
+            <a href="https://wattpad.com" target="_blank" rel="noopener noreferrer" class="soc-btn"><i class="fas fa-book-open"></i> Wattpad</a>
+        </div>
+        <p class="copy">&copy; 2026 SARAI HERRERA. TODOS LOS DERECHOS RESERVADOS.</p>
+    </footer>
+
+    <script>
+        const estacionesData = [
+            { cita: '«Las grietas no son una sentencia, sino el lugar por donde entra la luz para volver a empezar.»', sub: 'Estación I: Dolor — Sentimientos Reprimidos' },
+            { cita: '«Aprender a amar sin sabotearse comienza cuando dejas de pedir permiso para existir.»', sub: 'Estación II: Amor — Sentimientos Reprimidos' },
+            { cita: '«Detrás de cada máscara sonriente hay una historia que solo pide ser escuchada sin juzgar.»', sub: 'Estación III: Miedo — Sentimientos Reprimidos' },
+            { cita: '«Las cartas que nunca se enviaron también merecen un punto final para liberar el alma.»', sub: 'Estación IV: Arrepentimiento — Sentimientos Reprimidos' },
+            { cita: '«Caer no te define; lo que te define es la valentía de mirar tus pedazos y reconstruirte.»', sub: 'Estación V: Fracaso — Sentimientos Reprimidos' },
+            { cita: '«Hasta el instante en que el reflejo en el espejo deja de ser un enemigo para convertirse en hogar.»', sub: 'Estación VI: Felicidad — Sentimientos Reprimidos' }
+        ];
+
+        function cambiarEstacion(indice, boton) {
+            document.querySelectorAll('.est-btn').forEach(b => b.classList.remove('activa'));
+            boton.classList.add('activa');
+            const visor = document.getElementById('visor-estacion');
+            visor.style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('cita-estacion').textContent = estacionesData[indice].cita;
+                document.getElementById('sub-estacion').textContent = estacionesData[indice].sub;
+                visor.style.opacity = '1';
+            }, 220);
+        }
+
+        function alternarSinopsis() {
+            var extra = document.getElementById('texto-extra');
+            var btn = document.getElementById('btn-leer-mas');
+            if (extra.style.display === 'none') {
+                extra.style.display = 'block';
+                btn.textContent = 'Leer menos';
+            } else {
+                extra.style.display = 'none';
+                btn.textContent = 'Leer más';
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const porcentaje = (scrollTop / scrollHeight) * 100;
+            document.getElementById('progreso-lectura').style.width = porcentaje + '%';
+        });
+
+        const luz = document.getElementById('luz-cursor');
+        document.addEventListener('mousemove', (e) => {
+            luz.style.left = e.clientX + 'px';
+            luz.style.top = e.clientY + 'px';
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        const canvas = document.getElementById('particulas');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+        const pts = Array.from({ length: 48 }, () => ({
+            x: Math.random() * w, y: Math.random() * h,
+            r: Math.random() * 1.8 + 0.4,
+            vx: (Math.random() - 0.5) * 0.35, vy: -Math.random() * 0.45 - 0.15,
+            a: Math.random() * 0.55 + 0.15
+        }));
+        function animar() {
+            ctx.clearRect(0, 0, w, h);
+            pts.forEach(p => {
+                p.x += p.vx; p.y += p.vy;
+                if (p.y < 0) { p.y = h; p.x = Math.random() * w; }
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(212, 175, 55, ${p.a})`;
+                ctx.fill();
+            });
+            requestAnimationFrame(animar);
+        }
+        animar();
+
+        window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+        formspree('initForm', {
+            formElement: '#sub-form',
+            formId: 'mqpbnodk',
+            useDefaultStyles: false
+        });
+    </script>
+    <script src="https://unpkg.com" defer></script>
+</body>
+</html>
