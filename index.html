@@ -151,7 +151,7 @@
             top: 0; left: 0;
             width: 100%;
             height: 640px;
-            background-image: linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.85) 75%, #050507 100%), url('Foto de portada.jpg');
+            background-image: linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.85) 75%, #050507 100%), url('Foto-de-portada.jpg');
             background-size: cover;
             background-position: center;
             z-index: 0;
@@ -292,7 +292,8 @@
             color: #c8c8d0;
             font-size: 1rem;
             margin-bottom: 1.3rem;
-            text-align: justify;
+            text-align: left;
+            line-height: 1.85;
         }
         .historia-card p:last-child { margin-bottom: 0; }
         .sec { padding: 9rem 10% 5rem; }
@@ -421,6 +422,8 @@
             justify-content: center;
             margin-bottom: 1.8rem;
             perspective: 1000px;
+            flex-direction: column;
+            align-items: center;
         }
         .cover-wrap {
             display: inline-block;
@@ -644,33 +647,28 @@
                                 <div class="foto-placeholder">
                                     <img src="Logo.jpg" alt="SH">
                                 </div>
-                                <video src="Video portada.mp4" poster="Foto de portada.jpg" class="autor-foto" autoplay muted loop playsinline></video>
+                                <video src="Video-portada.mp4" poster="Foto-de-portada.jpg" class="autor-foto" autoplay muted loop playsinline></video>
                             </div>
                         </div>
                     </div>
                     <div class="hero-text">
                         <span class="tag">Sitio Oficial de Autora</span>
-                        <div class="hero-header-row">
-                            <h1>Sarai Herrera</h1>
-                            <svg class="sello-editorial" viewBox="0 0 100 100">
-                                <defs>
-                                    <path id="circuloSello" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"/>
-                                </defs>
-                                <text fill="#d4af37" font-size="8.2" letter-spacing="2.8" font-family="Montserrat, sans-serif">
-                                    <textPath href="#circuloSello">• EDICIÓN OFICIAL • UNIVERSO LITERARIO </textPath>
-                                </text>
-                                <circle cx="50" cy="50" r="24" fill="none" stroke="rgba(212,175,55,0.35)" stroke-width="0.8"/>
-                                <text x="50" y="54" text-anchor="middle" fill="#f3dc94" font-family="Cormorant Garamond, serif" font-size="14" font-style="italic">SH</text>
-                            </svg>
-                        </div>
-                        <p class="sub">Poesía, introspección emocional y thrillers psicológicos</p>
+                        <h1>Sarai Herrera</h1>
                     </div>
                 </div>
 
+                <div class="portada-secundaria">
+                    <img src="Foto-de-portada-2.jpeg" alt="Sarai Herrera">
+                </div>
+
                 <div class="historia-card">
-                    <p>Desde niña me resultó difícil expresarme a través de las palabras habladas; crecí habitando silencios que no sabía cómo romper, hasta que mi padre me enseñó una de las lecciones más valiosas de mi vida: a veces es más fácil escribir lo que sentimos que decirlo. Aquel día encontré en las letras mi refugio, el cual se transformó en mi balsa de rescate y, con el tiempo, en mi propósito de vida. Para mí, la escritura no es solo una vía de desahogo, sino la herramienta que me salvó de la tristeza y de un camino que amenazaba con llevarme a la perdición.</p>
-                    <p>Durante gran parte de mi vida sentí que mi voz pasaba inadvertida sin importar cuánto intentara alzarla; sin embargo, al escribir descubrí que finalmente alguien me escuchaba. Comprendí que mi voz, a menudo opacada por el ruido externo, encontraba su verdadera fuerza en el papel, y que mis emociones no eran solo mías, sino el eco de miles de personas que tampoco hallaban la forma de ponerle nombre a lo que llevaban dentro.</p>
-                    <p>Hoy, mi propósito trasciende la necesidad personal de ser escuchada: escribo para ofrecerle a otros la misma balsa que a mí me rescató, acompañando a quienes atraviesan momentos oscuros para recordarles que no están solos y que es posible levantarse a pesar de las adversidades.</p>
+                    <div class="historia-destacado">
+                        «A veces es más fácil escribir lo que sentimos que decirlo».
+                    </div>
+                    <p>Desde niña habité silencios que no sabía romper, hasta que esa enseñanza de mi padre me abrió la puerta a las letras.</p>
+                    <p>La escritura se volvió mi refugio y mi balsa de rescate: la herramienta que me salvó de la tristeza y me dio un propósito.</p>
+                    <p>Aunque mi voz hablada solía perderse entre el ruido, en el papel encontré fuerza y descubrí que mis emociones también son el eco de miles de personas.</p>
+                    <p>Hoy escribo para ofrecerles a otros esa misma balsa, recordando a quienes atraviesan momentos oscuros que no están solos y que siempre es posible volver a levantarse.</p>
                 </div>
 
                 <div class="newsletter">
@@ -699,25 +697,37 @@
         </section>
         <section id="vista-novedades" class="vista-pagina">
             <div class="sec">
-                <div class="sec-title">
-                    <h2>Novedades, Eventos y Lanzamientos</h2>
+                <div class="subgrupo-novedades">
+                    <h2>Eventos</h2>
                     <div class="line"></div>
+                    <div class="grid-vertical">
+                        <div class="news-item">
+                            <span class="tag">Giras</span>
+                            <h3>Gira Literaria 2026</h3>
+                            <p>Próximamente anunciaré las ciudades y fechas confirmadas para compartir en persona con los lectores.</p>
+                        </div>
+                        <div class="news-item">
+                            <span class="tag">Firmas de Libros</span>
+                            <h3>Firmas y Encuentros</h3>
+                            <p>Próximamente anunciaré fechas de encuentros virtuales, lecturas en vivo y firmas de libros. Únete a mi lista en la sección de Bienvenida para recibir las invitaciones.</p>
+                        </div>
+                    </div>
                 </div>
-                <div class="grid">
-                    <div class="news-item">
-                        <span class="tag">Próximo Lanzamiento</span>
-                        <h3>Mi vida comienza y termina en ti</h3>
-                        <p>Una historia intensa marcada por la lealtad, los secretos familiares y decisiones al límite donde cada capítulo cambia el destino de sus protagonistas.</p>
-                    </div>
-                    <div class="news-item">
-                        <span class="tag">En Escritura</span>
-                        <h3>Los de la promo</h3>
-                        <p>Un thriller psicológico cargado de misterio y suspenso. Muy pronto descubrirás los secretos que persiguen a Cameron y a su antigua generación.</p>
-                    </div>
-                    <div class="news-item">
-                        <span class="tag">Firma de Libros & Eventos</span>
-                        <h3>Firmas y Transmisiones</h3>
-                        <p>Próximamente anunciaré fechas de encuentros virtuales, lecturas en vivo y firmas de libros. Únete a mi lista en la sección de Bienvenida para recibir las invitaciones.</p>
+
+                <div class="subgrupo-novedades" style="margin-bottom: 0;">
+                    <h2>Lanzamientos</h2>
+                    <div class="line"></div>
+                    <div class="grid">
+                        <div class="news-item">
+                            <span class="tag">Próximo Lanzamiento</span>
+                            <h3>Mi vida comienza y termina en ti</h3>
+                            <p>Una historia intensa marcada por la lealtad, los secretos familiares y decisiones al límite donde cada capítulo cambia el destino de sus protagonistas.</p>
+                        </div>
+                        <div class="news-item">
+                            <span class="tag">En Escritura</span>
+                            <h3>Los de la promo</h3>
+                            <p>Un thriller psicológico cargado de misterio y suspenso. Muy pronto descubrirás los secretos que persiguen a Cameron y a su antigua generación.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -725,11 +735,6 @@
 
         <section id="vista-libros" class="vista-pagina">
             <div class="sec">
-                <div class="libros-banner">
-                    <img src="Sentimientos R foto 1.jpg" alt="Sentimientos Reprimidos - Sarai Herrera" class="libros-banner-img">
-                    <div class="libros-banner-overlay"></div>
-                    <blockquote class="libros-banner-quote">«Las letras se convirtieron en el puente entre mi silencio y el mundo: escribo para darle voz a lo que antes solo sabía callar.»</blockquote>
-                </div>
 
                 <div class="sec-title">
                     <h2>Obras Publicadas</h2>
@@ -740,8 +745,9 @@
                         <div>
                             <div class="cover-container">
                                 <div class="cover-wrap">
-                                    <img src="Portada de Sentimientos Reprimidos.jpeg" alt="Portada Sentimientos Reprimidos - Sarai Herrera" class="cover-img">
+                                    <img src="Portada-de-Sentimientos-Reprimidos.jpeg" alt="Portada Sentimientos Reprimidos" class="cover-img">
                                 </div>
+                                <a href="https://amazon.com" target="_blank" rel="noopener noreferrer" class="btn-comprar-portada"><i class="fab fa-amazon"></i> Comprar ahora</a>
                             </div>
                             <p class="genre">Poesía Narrativa & Autoayuda</p>
                             <h3>Sentimientos Reprimidos: Donde el silencio termina</h3>
@@ -758,6 +764,14 @@
                         <a href="https://amazon.com" target="_blank" rel="noopener noreferrer" class="btn-amz"><i class="fab fa-amazon"></i> Comprar en Amazon</a>
                     </div>
                 </div>
+
+                <!-- PEGA AQUÍ EL BLOQUE ACTUALIZADO: -->
+                <div class="libros-banner" style="max-width: 680px; margin: 3rem auto 0;">
+                    <img src="Sentimientos-R-foto-1.jpg" alt="Sentimientos Reprimidos - Sarai Herrera" class="libros-banner-img">
+                    <div class="libros-banner-overlay"></div>
+                    <blockquote class="libros-banner-quote">«Las letras se convirtieron en el puente entre mi silencio y el mundo: escribo para darle voz a lo que antes solo sabía callar».</blockquote>
+                </div>
+
                 <div class="estaciones-wrap" style="margin-top: 4.5rem; padding-top: 3.5rem; border-top: 1px solid rgba(212, 175, 55, 0.18);">
                     <span class="tag" style="margin-bottom: 0.4rem;">Explora el interior de la obra</span>
                     <h3 style="font-size: 2rem; color: #f2f2f4; margin-bottom: 1.8rem;">Las Seis Estaciones del Alma</h3>
@@ -770,7 +784,7 @@
                         <button class="est-btn" onclick="cambiarEstacion(5, this)">Felicidad</button>
                     </div>
                     <div class="estacion-visor" id="visor-estacion">
-                        <blockquote id="cita-estacion">«Las grietas no son una sentencia, sino el lugar por donde entra la luz para volver a empezar.»</blockquote>
+                        <blockquote id="cita-estacion">«Las grietas no son una sentencia, sino el lugar por donde entra la luz para volver a empezar».</blockquote>
                         <span id="sub-estacion">Estación I: Dolor — Sentimientos Reprimidos</span>
                     </div>
                 </div>
@@ -783,8 +797,9 @@
                     <div class="media-grid">
                         <div class="video-box">
                             <div class="video-frame">
-                                <i class="fas fa-film"></i>
-                                <p>Espacio listo para tu booktrailer o video de TikTok (sube tu video como <strong>video1.mp4</strong>)</p>
+                        <div class="video-box">
+                            <div class="video-frame">
+                                <video src="VideoTiktok.mp4" controls playsinline></video>
                             </div>
                             <h4>Sentimientos Reprimidos</h4>
                             <p>Fragmentos y lecturas en voz alta</p>
@@ -814,12 +829,12 @@
         }
 
         const estacionesData = [
-            { cita: '«Las grietas no son una sentencia, sino el lugar por donde entra la luz para volver a empezar.»', sub: 'Estación I: Dolor — Sentimientos Reprimidos' },
-            { cita: '«Aprender a amar sin sabotearse comienza cuando dejas de pedir permiso para existir.»', sub: 'Estación II: Amor — Sentimientos Reprimidos' },
-            { cita: '«Detrás de cada máscara sonriente hay una historia que solo pide ser escuchada sin juzgar.»', sub: 'Estación III: Miedo — Sentimientos Reprimidos' },
-            { cita: '«Las cartas que nunca se enviaron también merecen un punto final para liberar el alma.»', sub: 'Estación IV: Arrepentimiento — Sentimientos Reprimidos' },
-            { cita: '«Caer no te define; lo que te define es la valentía de mirar tus pedazos y reconstruirte.»', sub: 'Estación V: Fracaso — Sentimientos Reprimidos' },
-            { cita: '«Hasta el instante en que el reflejo en el espejo deja de ser un enemigo para convertirse en hogar.»', sub: 'Estación VI: Felicidad — Sentimientos Reprimidos' }
+            { cita: '«Las grietas no son una sentencia, sino el lugar por donde entra la luz para volver a empezar».', sub: 'Estación I: Dolor — Sentimientos Reprimidos' },
+            { cita: '«Aprender a amar sin sabotearse comienza cuando dejas de pedir permiso para existir».', sub: 'Estación II: Amor — Sentimientos Reprimidos' },
+            { cita: '«Detrás de cada máscara sonriente hay una historia que solo pide ser escuchada sin juzgar».', sub: 'Estación III: Miedo — Sentimientos Reprimidos' },
+            { cita: '«Las cartas que nunca se enviaron también merecen un punto final para liberar el alma».', sub: 'Estación IV: Arrepentimiento — Sentimientos Reprimidos' },
+            { cita: '«Caer no te define; lo que te define es la valentía de mirar tus pedazos y reconstruirte».', sub: 'Estación V: Fracaso — Sentimientos Reprimidos' },
+            { cita: '«Hasta el instante en que el reflejo en el espejo deja de ser un enemigo para convertirse en hogar».', sub: 'Estación VI: Felicidad — Sentimientos Reprimidos' }
         ];
 
         function cambiarEstacion(indice, boton) {
