@@ -256,45 +256,57 @@
             margin-bottom: 0.4rem;
         }
         .hero-text h1 { font-size: 4rem; line-height: 1.05; color: #f2f2f4; }
-        .historia-bg-wrap {
+        .historia-seccion {
             position: relative;
             z-index: 2;
-            width: 100vw;
-            margin-left: calc(-50vw + 50%);
-            padding: 4.5rem 10%;
-            margin-bottom: 3.5rem;
-            background-image: linear-gradient(180deg, #050507 0%, rgba(5, 5, 7, 0.58) 35%, rgba(5, 5, 7, 0.72) 75%, #050507 100%), url('Foto-de-portada-2.jpeg');
-            background-size: cover;
-            background-position: center;
+            max-width: 1060px;
+            margin: 0 auto 4.5rem;
+            display: grid;
+            grid-template-columns: 0.95fr 1.15fr;
+            gap: 2.8rem;
+            align-items: center;
         }
+        .historia-foto-col {
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+            line-height: 0;
+        }
+        .historia-foto-col img {
+            width: 100%;
+            height: 100%;
+            max-height: 540px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .historia-foto-col:hover img { transform: scale(1.03); }
         .historia-card {
-            position: relative;
-            z-index: 2;
-            max-width: 820px;
-            margin: 0 auto;
-            background: rgba(16, 16, 22, 0.76);
+            background: rgba(16, 16, 22, 0.78);
             backdrop-filter: blur(14px);
             border: 1px solid rgba(212, 175, 55, 0.25);
             border-radius: 16px;
-            padding: 2.8rem 3rem;
+            padding: 2.5rem 2.6rem;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
         }
         .historia-destacado {
             font-family: 'Cormorant Garamond', serif;
-            font-size: 1.55rem;
+            font-size: 1.5rem;
             font-style: italic;
             color: #f8e5a3;
             border-left: 3px solid #d4af37;
-            padding-left: 1.3rem;
-            margin-bottom: 1.6rem;
+            padding-left: 1.2rem;
+            margin-bottom: 1.4rem;
             line-height: 1.45;
         }
         .historia-card p {
             color: #c8c8d0;
-            font-size: 1rem;
-            margin-bottom: 1.25rem;
+            font-size: 0.96rem;
+            margin-bottom: 1.15rem;
             text-align: left;
-            line-height: 1.85;
+            line-height: 1.8;
         }
         .historia-card p:last-child { margin-bottom: 0; }
         .sec { padding: 9rem 10% 5rem; }
@@ -661,7 +673,10 @@
                         <div class="historia-destacado">
                             «A veces es más fácil escribir lo que sentimos que decirlo».
                         </div>
-                        <!-- Pega aquí tus 4 etiquetas <p>...</p> con tu relato -->
+                        <p>Desde niña me resultó difícil expresarme a través de las palabras habladas; crecí habitando silencios que no sabía cómo romper, hasta que mi padre me enseñó una de las lecciones más valiosas de mi vida: a veces es más fácil escribir lo que sentimos que decirlo.</p>
+                        <p>Aquel día encontré en las letras mi refugio, el cual se transformó en mi balsa de rescate y, con el tiempo, en mi propósito de vida. Para mí, la escritura no es solo una vía de desahogo, sino el faro que me rescató de la tristeza y me alejó de un abismo en el que estuve a punto de perderme.</p>
+                        <p>Por mucho tiempo sentí que mi voz pasaba inadvertida sin importar cuánto intentara alzarla; sin embargo, al escribir descubrí que finalmente alguien me escuchaba. Comprendí que mi voz, a menudo opacada por el ruido externo, encontraba su verdadera fuerza en el papel, y que mis emociones no eran solo mías, sino el eco de miles de personas que tampoco hallaban la forma de ponerle nombre a lo que llevaban dentro.</p>
+                        <p>Hoy, mi propósito trasciende la necesidad personal de ser escuchada: escribo para ofrecerle a otros la misma balsa que a mí me rescató, acompañando a quienes atraviesan momentos oscuros para recordarles que no están solos y que es posible levantarse a pesar de las adversidades.</p>
                     </div>
                 </div>
 
